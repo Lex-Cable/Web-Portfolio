@@ -365,7 +365,8 @@ async function startServer() {
       githubConfigured: Boolean(process.env.GITHUB_TOKEN),
       gitlabConfigured: Boolean(process.env.GITLAB_TOKEN),
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
-      smtpConfigured: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS),
+      resendConfigured: Boolean(process.env.RESEND_API_KEY),
+      smtpConfigured: Boolean(process.env.RESEND_API_KEY),
     });
   });
 
@@ -804,7 +805,8 @@ async function startServer() {
       ...automationState,
       githubTokenConfigured: Boolean(process.env.GITHUB_TOKEN),
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
-      smtpConfigured: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS),
+      resendConfigured: Boolean(process.env.RESEND_API_KEY),
+      smtpConfigured: Boolean(process.env.RESEND_API_KEY),
       cronSecretConfigured: Boolean(process.env.CRON_SECRET),
     });
   });
