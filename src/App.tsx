@@ -480,8 +480,6 @@ export default function App() {
     });
   }, []);
 
-  const pendingCount = approvals.filter((a) => a.status === 'pending').length;
-
   const renderRoute = () => {
     if (currentPath === '/about') {
       return (
@@ -596,8 +594,6 @@ export default function App() {
       profile={profile}
       darkMode={darkMode}
       onToggleDarkMode={() => setDarkMode((d) => !d)}
-      isAdmin={isAdmin}
-      pendingCount={pendingCount}
     >
       <Suspense
         fallback={
