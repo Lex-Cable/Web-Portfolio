@@ -10,7 +10,7 @@ import { createServer as createViteServer } from 'vite';
 import { fetchGitHubSnapshot, fetchRepositoryFullDetails } from './server/githubService.ts';
 import { fetchGitLabSnapshot } from './server/gitlabService.ts';
 import { analyzeRepositoryWithGemini, generatePortfolioAdvisory } from './server/geminiService.ts';
-import { sendContactEmail, sendContactReply } from './server/emailService.ts';
+import { sendContactEmail, sendContactReply, isGmailConfigured } from './server/emailService.ts';
 import type { GithubRepoSummary, GithubSnapshot, GitlabSnapshot, Project } from './src/types/portfolio.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -365,8 +365,8 @@ async function startServer() {
       githubConfigured: Boolean(process.env.GITHUB_TOKEN),
       gitlabConfigured: Boolean(process.env.GITLAB_TOKEN),
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
-      resendConfigured: Boolean(process.env.RESEND_API_KEY),
-      smtpConfigured: Boolean(process.env.RESEND_API_KEY),
+      gmailConfigured: isGmailConfigured(),
+      smtpConfigured: isGmailConfigured(),
     });
   });
 
@@ -805,8 +805,8 @@ async function startServer() {
       ...automationState,
       githubTokenConfigured: Boolean(process.env.GITHUB_TOKEN),
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
-      resendConfigured: Boolean(process.env.RESEND_API_KEY),
-      smtpConfigured: Boolean(process.env.RESEND_API_KEY),
+      gmailConfigured: isGmailConfigured(),
+      smtpConfigured: isGmailConfigured(),
       cronSecretConfigured: Boolean(process.env.CRON_SECRET),
     });
   });
@@ -930,6 +930,9 @@ startServer().catch((err) => {
   console.error('Fatal server startup error:', err);
   process.exit(1);
 });
+
+
+
 
 
 
