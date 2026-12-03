@@ -164,7 +164,7 @@ export function AdminDashboard({
       const result = await signInWithPopup(auth, googleProvider);
       if (result.user.email?.toLowerCase() !== ADMIN_EMAIL || !result.user.emailVerified) {
         await signOut(auth);
-        setAuthError(`Access is restricted to the verified administrator account (${ADMIN_EMAIL}).`);
+        setAuthError('Wrong authorization. You are not authorized to access this administration console.');
       }
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Sign-in failed.');
@@ -435,7 +435,7 @@ export function AdminDashboard({
               Private Portfolio Admin Console
             </h1>
             <p className="text-xs text-[#68635d] dark:text-[#b9aea2] leading-relaxed">
-              Sign in with the authorized administrator Google account ({ADMIN_EMAIL}) to manage approvals, GitHub automation, projects, and CV versions.
+              Sign in to access the administration console.
             </p>
           </div>
           {authError && (
@@ -458,11 +458,10 @@ export function AdminDashboard({
       <div className="max-w-md mx-auto px-5 py-20">
         <div className="bg-[#fffdf9] dark:bg-[#191816] border border-[#ddd4c9] dark:border-[#2c2925] rounded-2xl p-8 space-y-4 text-center">
           <h1 className="text-lg font-bold text-[#161616] dark:text-[#fffdf9]">
-            Access Restricted
+            Wrong authorization
           </h1>
           <p className="text-xs text-[#68635d] dark:text-[#b9aea2]">
-            Signed in as <span className="font-mono-tabular">{user.email}</span>. Only{' '}
-            <span className="font-mono-tabular">{ADMIN_EMAIL}</span> is authorized to access this dashboard.
+            Wrong authorization. You are not authorized to access this administration console.
           </p>
           <button
             type="button"
