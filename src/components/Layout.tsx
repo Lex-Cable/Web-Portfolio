@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, Moon, Sun, X, ArrowUpRight, Lock } from 'lucide-react';
+import { Menu, Moon, Sun, X, ArrowUpRight } from 'lucide-react';
 import type { PortfolioProfile } from '../types/portfolio';
 
 interface LayoutProps {
@@ -8,8 +8,6 @@ interface LayoutProps {
   profile: PortfolioProfile;
   darkMode: boolean;
   onToggleDarkMode: () => void;
-  isAdmin: boolean;
-  pendingCount: number;
   children: React.ReactNode;
 }
 
@@ -29,8 +27,6 @@ export function Layout({
   profile,
   darkMode,
   onToggleDarkMode,
-  isAdmin,
-  pendingCount,
   children,
 }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -138,14 +134,6 @@ export function Layout({
                 {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                 <span>{darkMode ? 'Light surface' : 'Dark surface'}</span>
               </button>
-              <a
-                href="/admin"
-                onClick={(e) => handleNav(e, '/admin')}
-                className="inline-flex items-center gap-1.5 py-2 text-xs font-semibold text-[#161616] dark:text-[#fffdf9]"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                <span>Admin</span>
-              </a>
             </div>
           </div>
         )}
@@ -229,18 +217,6 @@ export function Layout({
                 {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
                 <span>{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
               </button>
-              <a
-                href="/admin"
-                onClick={(e) => handleNav(e, '/admin')}
-                className="inline-flex items-center gap-1.5 hover:text-[#b98b6e] transition-colors"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                <span>
-                  {isAdmin
-                    ? `Admin Console${pendingCount > 0 ? ` (${pendingCount} pending)` : ''}`
-                    : 'Admin'}
-                </span>
-              </a>
             </div>
           </div>
         </div>
